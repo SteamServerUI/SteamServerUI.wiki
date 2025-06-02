@@ -37,7 +37,7 @@ gantt
     dateFormat  YYYY-MM-DD
     axisFormat  %m/%Y
     section v5 only
-    V5 is now Legacy :milestone, legacy1, 2026-01-01, 0d
+    V5 is now "SSUI Legacy" :milestone, legacy1, 2026-01-01, 0d
     V5 Phase-Out Complete  :milestone, v5end, 2026-05-04, 0d
     EOL Warning :milestone, aawarn1, 2026-03-01, 0d
     Auto-Upgrade Deployment :milestone, stable1, 2026-05-01, 0d
