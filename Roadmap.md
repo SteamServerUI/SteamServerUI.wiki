@@ -17,10 +17,24 @@ gantt
     V6 Alpha Release          :milestone, alpha1, 2025-07-15, 0d
     V6 Beta Release          :milestone, beta1, 2025-10-01, 0d
     V6 Stable Release        :milestone, stable1, 2025-12-01, 0d
-    Auto-Updater Prompt Rollout :active, prompt1, 2025-12-01, 2025-12-31
+    Updater Prompt           :active, prompt1, 2025-12-01, 2025-12-31
     section V5 Support
     V5 Critical Updates       :active, v5support, 2025-05-01, 2025-12-31
 ```
+
+
+```mermaid
+gantt
+    title SteamServerUI Roadmap (2026)
+    dateFormat  YYYY-MM-DD
+    axisFormat  %m/%Y
+    section v5 Updates
+    Auto Upgrade        :milestone, stable1, 2026-05-01, 0d
+    Updater Prompt :active, prompt1, 2026-01-01, 2026-05-04
+    V5 Critical Updates       :active, v5support, 2026-01-01, 2026-05-04
+```
+
+
 ## How to Prepare
 1. **Review the Roadmap**: Familiarize yourself with the timeline above and plan for the Q4-2025 migration.
 2. **Test V6 Beta (Sep 2025)**: Join the beta to try SteamServerUI early and share feedback to shape the final release.
