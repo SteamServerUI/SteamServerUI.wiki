@@ -58,3 +58,8 @@
 - 🛠️ **Stormworks: Build and Rescue**: Save lives, not servers. In-game config.
 - 🦑 **Natural Selection 2**: Alien vs. marine servers, UI-managed for bites.
 - 🏹 **Kādomon: Hyper Auto Battlers**: Auto-battler servers with auto-easy setup.
+
+
+### But what about ThisUnknownGame.exe?
+
+The "plan" is to have a community-driven runfile library, where users can submit generalized, basic working versions of runfiles for games they love. This will 99% be a github branch or repo where the repo admins merge community runfiles into the main branch when tested and ready for broader use.
