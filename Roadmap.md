@@ -19,7 +19,7 @@ gantt
     Wiki & Guide Updates   :active, guide1, 2025-07-01, 2025-11-30
     section 🚀 Launch Sequence
     V6 Prerelease          :milestone, pre1, 2025-05-04, 0d
-    V6 Alpha Release       :milestone, alpha1, 2025-07-15, 0d
+    V6 Stationeers (Alpha2) Release       :milestone, alpha1, 2025-07-15, 0d
     V6 Beta Release        :milestone, beta1, 2025-10-01, 0d
     V6 Stable Release      :milestone, stable1, 2025-12-01, 0d
     Updater Prompt Rollout :active, prompt1, 2025-12-01, 2025-12-31
