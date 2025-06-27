@@ -19,7 +19,12 @@ gantt
     Wiki & Guide Updates   :active, guide1, 2025-07-01, 2025-11-30
     section 🚀 Launch Sequence
     V6 Prerelease          :milestone, pre1, 2025-05-04, 0d
+    V5 Phase-Out Start :milestone, v5end, 2025-07-10, 0d
+    EOL Warning :milestone, aawarn1, 2025-07-10, 0d
     V6 Stationeers (Alpha2) Release       :milestone, alpha1, 2025-07-15, 0d
+    Auto-Upgrade Deployment :milestone, stable1, 2025-07-18, 0d
+    
+    V5 is now "SSUI Legacy" :milestone, legacy1, 2025-07-21, 0d
     V6 Beta Release        :milestone, beta1, 2025-10-01, 0d
     V6 Stable Release      :milestone, stable1, 2025-12-01, 0d
     Updater Prompt Rollout :active, prompt1, 2025-12-01, 2025-12-31
@@ -29,7 +34,6 @@ gantt
 ```
 
 ### 2026 Roadmap
-This timeline covers the final phase-out of V5 and the full transition to V6.
 
 ```mermaid
 gantt
@@ -37,13 +41,7 @@ gantt
     dateFormat  YYYY-MM-DD
     axisFormat  %m/%Y
     section v5 only
-    V5 is now "SSUI Legacy" :milestone, legacy1, 2026-01-01, 0d
-    V5 Phase-Out Complete  :milestone, v5end, 2026-05-04, 0d
-    EOL Warning :milestone, aawarn1, 2026-03-01, 0d
-    Auto-Upgrade Deployment :milestone, stable1, 2026-05-01, 0d
-    Updater Prompt         :active, prompt1, 2026-01-01, 2026-05-04
-    V5 Critical Updates    :active, v5support, 2026-01-01, 2026-05-04
-    V5 Dashboard Infobox    :active, v5support, 2026-01-01, 2025-05-04
+
     
 ```
 
