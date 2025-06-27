@@ -34,6 +34,7 @@ gantt
 ```
 
 ### 2026 Roadmap
+Due to changes in the way Stationeers handles Savegames, the PhaseOut of StationeersServerUI is planned substantially earlier than expected. WIP
 
 ```mermaid
 gantt
