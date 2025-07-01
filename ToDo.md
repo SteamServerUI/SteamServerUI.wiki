@@ -58,8 +58,7 @@ Backend:
 - [ ] Refactor web package into more logical packages
 - [ ] Install code server 
     - [x] Install code server on Linux
-        -  [] Install without password prompt (sudo)
-        -  [] Include into initial config maybe as it requires elevation for a breif moment
+        -  [X] Install without password prompt (sudo) (now a standalone install in UIMod/CodeServer/standalone
     - [ ] Install code server on Windows
         - [ ] At least permissons wont be an issue here lol
 
