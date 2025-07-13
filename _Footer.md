@@ -1,0 +1,5 @@
+![Version](https://img.shields.io/github/v/release/jacksonthemaster/StationeersServerUI?logo=github&logoColor=white)
+![Last Commit](https://img.shields.io/github/last-commit/jacksonthemaster/StationeersServerUI?logo=git&logoColor=white)
+![Downloads](https://img.shields.io/github/downloads/jacksonthemaster/StationeersServerUI/total?logo=github&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-supported-blue?logo=windows&logoColor=white)
+![Linux](https://img.shields.io/badge/Linux-supported-green?logo=linux&logoColor=white)
