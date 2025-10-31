@@ -1,105 +1,82 @@
-This guide covers how to run StationeersServerUI using Docker and Docker Compose.
+This guide covers how to run SteamServerUI using Docker and Docker Compose.
 
-## Resource Considerations
+> [!WARNING]  
+> For reliable backup operations, use local storage or **block-level** network storage (iSCSI, Fibre Channel). Network shares like SMB, NFS1/2, CIFS are NOT supported and cause issues. 
+> See [Backup-System-v2/Important Notes on Filesystem Support](https://github.com/SteamServerUI/StationeersServerUI/wiki/Backup-System-v2#important-notes-on-filesystem-support) for further details if you want to use Network Storage.
 
-Before proceeding with Docker, consider the resource implications:
+## Running through docker cli
 
-Stationeers servers can be resource-intensive depending on:
-- Base size and complexity
-- Logic systems
-- Number of players
-- Atmosphere calculations
+1a. **Create a named volume** *(Optional)*
 
-Large setups may require 12+ CPU cores and 30GB+ of RAM. Docker adds some overhead that may impact performance for resource-intensive servers.
+   `docker volume create app-data`
 
-Docker works well for lightweight setups, but bare metal or a VM might be better for larger projects.
+   *(Optional)* This ensures the volume exists and can be managed separately if needed
 
-## Building Your Own Docker Image
 
-To build the Docker image locally:
-
-1. **Clone the Repository**
+1b. **Run the Image**
 
    ```sh
-   git clone https://github.com/jacksonthemaster/StationeersServerUI.git
-   cd StationeersServerUI
+   docker run -d --name steam-server-ui -p 8443:8443 -p 27016:27016/udp -p 27016:27016/tcp -p 27015:27015/udp -p 27015:27015/tcp -v app-data:/app -v "./saves:/app/saves:rw" -v "./SSUI/config:/app/SSUI/config:rw" -v "./SSUI/tls:/app/SSUI/tls:rw" ghcr.io/steamserverui/steamserverui:latest
    ```
 
-2. **Build the Image**
+2. **Check if the container is running:**
 
    ```sh
-   docker build -t stationeers-server-ui:latest .
+   docker ps
    ```
 
-3. **Run the Image**
+3. **View logs (if debugging is needed):**
 
    ```sh
-   docker run -d --name stationeers-ui -p 8443:8443 -p 27016:27016 -v ./UIMod/config:/app/UIMod/config -v ./saves:/app/saves stationeers-server-ui:latest
+   docker logs steam-server-ui
    ```
 
-   - Check if the container is running:
+4. **Stop the container:**
 
-     ```sh
-     docker ps
-     ```
+   ```sh
+   docker stop steam-server-ui
+   ```
 
-   - View logs (if debugging is needed):
-
-     ```sh
-     docker logs stationeers-ui
-     ```
-
-   - Stop the container:
-
-     ```sh
-     docker stop stationeers-ui
-     ```
-
-## Running with Docker Compose (Own Image)
+## Running with Docker Compose
 
 1. **Create (or use provided) compose.yml File**
 
-   ```yaml
-   services:
-     stationeers-server:
-       container_name: stationeers-server
-       build : .
-       image: stationeers-server-ui:latest
-       deploy:
-         resources:
-           limits:
-             cpus: '4'
-             memory: 16G
-             pids: 1
-           reservations:
-             cpus: '2'
-             memory: 4G
-       ports:
-         - "8443:8443"
-         - "27015:27015/tcp"
-         - "27015:27015/udp"
-         - "27016:27016/tcp"
-         - "27016:27016/udp"
-       volumes:
-         - ./saves:/app/saves:rw
-         - ./UIMod/config:/app/UIMod/config:rw
-       environment:
-         - STEAMCMD_DIR=/app/steamcmd
-       restart: unless-stopped
-   ```
+```yaml
+services:
+  steam-server-ui:
+    container_name: steam-server-ui
+    image: ghcr.io/steamserverui/steamserverui:latest
+    deploy:
+      resources:
+        limits:
+          cpus: '8'
+          memory: 16G
+        reservations:
+          cpus: '4'
+          memory: 8G
+    ports:
+      - "8443:8443"
+      - "27016:27016/udp"
+      - "27016:27016/tcp"
+      - "27015:27015/udp"
+      - "27015:27015/tcp"
+    volumes:
+      - app-data:/app
+      - ./SSUI/config:/app/SSUI/config:rw
+      - ./SSUI/tls:/app/SSUI/tls:rw
+    restart: unless-stopped
 
-2. **Build the Docker Image**
-   ```sh
-   docker compose build
-   ```
+volumes:
+  app-data:
+```
 
-3. **Run Docker Compose**
+2. **Run Docker Compose**
 
    ```sh
    docker compose up -d
    ```
 
-4. **Check Logs (Optional)**
+3. **Check Logs (Optional)**
 
    ```sh
    docker compose logs -f
